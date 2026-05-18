@@ -1,0 +1,50 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Oddyssey",
+  "version": "0.1.0",
+  "identifier": "io.liquidos.odyseya-pp",
+  "build": {
+    "frontendDist": "./web/dist",
+    "devUrl": "http://127.0.0.1:1420",
+    "beforeDevCommand": "npm run dev",
+    "beforeBuildCommand": "npm run build"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "Oddyssey",
+        "width": 1280,
+        "height": 800,
+        "resizable": true,
+        "visible": true
+      }
+    ],
+    "security": {
+      "capabilities": ["default"],
+      "csp": {
+        "default-src": "'self' customprotocol: asset: http://localhost:* http://127.0.0.1:* ws://localhost:* ws://127.0.0.1:*",
+        "connect-src": "'self' asset: ipc: data: http://asset.localhost http://ipc.localhost http://127.0.0.1:* ws://localhost:* ws://127.0.0.1:* https:",
+        "font-src": [
+          "https://fonts.gstatic.com blob: data: tauri://localhost http://tauri.localhost"
+        ],
+        "img-src": "'self' asset: http://asset.localhost blob: data: https:",
+        "style-src": "'unsafe-inline' 'self' https://fonts.googleapis.com",
+        "script-src": "'self' asset: http://asset.localhost"
+      },
+      "assetProtocol": {
+        "enable": true,
+        "scope": {
+          "requireLiteralLeadingDot": false,
+          "allow": ["$APPDATA/**", "$APPDATA/../**"]
+        }
+      }
+    }
+  },
+  "bundle": {
+    "active": true,
+    "resources": [],
+    "targets": ["dmg", "msi", "nsis", "deb", "rpm", "appimage"],
+    "icon": ["icons/icon.icns", "icons/icon.png"]
+  }
+}

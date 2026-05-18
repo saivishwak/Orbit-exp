@@ -1,0 +1,66 @@
+[package]
+name = "odyseya-pp"
+version = "0.1.0"
+edition = "2024"
+license = "Apache-2.0"
+description = "Agent Orchestrator for Next Gen Agentic AI"
+repository = "https://github.com/liquidos-ai/odyssey"
+keywords = ["agents", "llm"]
+categories = []
+readme = "README.md"
+
+
+[dependencies]
+# Core Crates
+odyssey-rs-bundle = { path = "../Odyssey/crates/odyssey-rs-bundle", version = "0.1.0" }
+odyssey-rs-manifest = { path = "../Odyssey/crates/odyssey-rs-manifest", version = "0.1.0" }
+odyssey-rs-runtime = { path = "../Odyssey/crates/odyssey-rs-runtime", version = "0.1.0" }
+odyssey-rs-sandbox = { path = "../Odyssey/crates/odyssey-rs-sandbox", version = "0.1.0" }
+odyssey-rs-protocol = { path = "../Odyssey/crates/odyssey-rs-protocol", version = "0.1.0" }
+odyssey-rs-tools = { path = "../Odyssey/crates/odyssey-rs-tools", version = "0.1.0" }
+
+# AutoAgents
+autoagents = { git = "https://github.com/liquidos-ai/AutoAgents" }
+autoagents-core = { git = "https://github.com/liquidos-ai/AutoAgents" }
+autoagents-derive = { git = "https://github.com/liquidos-ai/AutoAgents" }
+autoagents-llm = { git = "https://github.com/liquidos-ai/AutoAgents" }
+autoagents-llamacpp = { git = "https://github.com/liquidos-ai/AutoAgents" }
+autoagents-toolkit = { git = "https://github.com/liquidos-ai/AutoAgents" }
+autoagents-protocol = { git = "https://github.com/liquidos-ai/AutoAgents" }
+
+anyhow = "1.0.96"
+async-trait = "0.1.86"
+chrono = { version = "0.4.39", features = ["serde", "clock"] }
+directories = "6.0.0"
+keyring = { version = "3", features = [
+  "apple-native",
+  "windows-native",
+  "linux-native-sync-persistent",
+  "crypto-rust",
+] }
+parking_lot = "0.12.3"
+rand = "0.9.0"
+regex = "1.11.1"
+reqwest = { version = "0.12.12", features = ["json", "stream"] }
+serde = { version = "1.0.226", features = ["derive"] }
+serde_json = "1.0.145"
+serde_yaml = "0.9.34"
+sha2 = "0.10.9"
+thiserror = "2.0.11"
+tokio = { version = "1.44.0", features = ["full"] }
+tokio-stream = { version = "0.1.17", features = ["sync"] }
+uuid = { version = "1.15.1", features = ["v4", "serde"] }
+rusqlite = { version = "0.32.1", features = ["bundled", "chrono"] }
+log = "0.4"
+env_logger = { version = "0.11" }
+tauri = { version = "2", features = ["protocol-asset"] }
+
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dev-dependencies]
+pretty_assertions = "1.4.1"
+
+[target.'cfg(not(any(target_os = "android", target_os = "ios")))'.dependencies]
+tauri-plugin-cli = "2"
